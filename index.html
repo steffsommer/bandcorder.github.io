@@ -1,11 +1,486 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bandcorder - Multi-user audio recording for bands</title>
+  <style>
+    :root {
+      --color-surface-1: #5eb3f5;
+      --color-surface-2: white;
+      --color-1: #a0ff92;
+      --color-2: #f8cb46;
+      --color-3: #fe90e9;
+      --color-font: black;
+      --spacing: 1rem;
+      --spacing-big: 4rem;
+      --spacing-max: 8rem;
+      --border-radius: 10px;
+      font-size: 20px;
+      color: var(--color-font);
+      --border: 5px solid black;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+        Cantarell, sans-serif;
+      line-height: 1.6;
+      background: var(--color-surface-2);
+      font-weight: 700;
+    }
+
+    .hero-heading {
+      text-align: left;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--spacing);
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: var(--color-2);
+      border-bottom: var(--border);
+      z-index: 1000;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: var(--spacing);
+      padding-block: 0.25rem
+    }
+
+    .header-logo {
+      height: 40px;
+      width: auto;
+    }
+
+    .logo {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .github-icon {
+      display: flex;
+      color: var(--color-font);
+      text-decoration: none;
+      transition: transform 0.1s ease;
+      cursor: pointer !important;
+    }
+
+    .github-icon:hover {
+      transform: translate(-3px, -3px);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(var(--spacing-big) + 50px) var(--spacing) var(--spacing-big);
+      background: var(--color-surface-1);
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      margin-bottom: var(--spacing);
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: var(--color-2);
+      display: inline-block;
+      padding: var(--spacing);
+      border: var(--border);
+      border-radius: var(--border-radius);
+      box-shadow: 10px 10px 0 black;
+    }
+
+    .hero .subtitle {
+      font-size: 1.5rem;
+      margin-bottom: var(--spacing-big);
+      font-weight: 700;
+    }
+
+    .mockup {
+      max-width: 1000px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Features Section */
+    .features {
+      background: var(--color-surface-2);
+      padding: var(--spacing-max) var(--spacing);
+    }
+
+    .features h2 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: var(--spacing-big);
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-big);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-box {
+      background: white;
+      border: var(--border);
+      border-radius: var(--border-radius);
+      padding: var(--spacing);
+      text-align: center;
+      transition: all 0.1s ease;
+      box-shadow: 8px 8px 0 black;
+    }
+
+    .feature-box:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 12px 12px 0 black;
+    }
+
+    .feature-box:nth-child(1) {
+      background: var(--color-1);
+    }
+
+    .feature-box:nth-child(2) {
+      background: var(--color-2);
+    }
+
+    .feature-box:nth-child(3) {
+      background: var(--color-3);
+    }
+
+    .feature-box:nth-child(4) {
+      background: var(--color-surface-1);
+    }
+
+    .feature-box:nth-child(5) {
+      background: var(--color-1);
+    }
+
+    .feature-icon {
+      font-size: 4rem;
+      margin-bottom: var(--spacing);
+      filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.3));
+    }
+
+    .feature-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: var(--spacing);
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .feature-box p {
+      font-weight: 600;
+    }
+
+    /* How It Works Section */
+    .how-it-works {
+      background: var(--color-3);
+      padding: var(--spacing-max) var(--spacing);
+    }
+
+    .how-it-works h2 {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: var(--spacing-big);
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .steps {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-big);
+    }
+
+    .step {
+      background: white;
+      border: var(--border);
+      border-radius: var(--border-radius);
+      padding: var(--spacing);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-big);
+      transition: all 0.1s ease;
+      box-shadow: 10px 10px 0 black;
+    }
+
+    .step:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 14px 14px 0 black;
+    }
+
+    .step-number {
+      font-size: 3rem;
+      font-weight: 900;
+      min-width: 100px;
+      height: 100px;
+      border: var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 5px 5px 0 black;
+    }
+
+    .step:nth-child(1) .step-number {
+      background: var(--color-1);
+    }
+
+    .step:nth-child(2) .step-number {
+      background: var(--color-2);
+    }
+
+    .step:nth-child(3) .step-number {
+      background: var(--color-surface-1);
+    }
+
+    .step-content h3 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .step-content p {
+      font-weight: 600;
+    }
+
+    /* Download Section */
+    .download {
+      background: var(--color-1);
+      padding: var(--spacing-max) var(--spacing);
+      text-align: center;
+    }
+
+    .download h2 {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-big);
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: white;
+      border: var(--border);
+      border-radius: var(--border-radius);
+      padding: 1.5rem 3rem;
+      font-size: 1.5rem;
+      font-weight: 900;
+      text-decoration: none;
+      color: var(--color-font);
+      transition: all 0.1s ease;
+      box-shadow: 8px 8px 0 black;
+      text-transform: uppercase;
+    }
+
+    .download-btn:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 12px 12px 0 black;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--color-font);
+      color: var(--color-surface-2);
+      padding: var(--spacing-big) var(--spacing);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    footer a {
+      color: var(--color-1);
+      text-decoration: none;
+      font-weight: 900;
+      border-bottom: 3px solid var(--color-1);
+    }
+
+    footer a:hover {
+      color: var(--color-2);
+      border-bottom-color: var(--color-2);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.2rem;
+      }
+
+      .step {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .features h2,
+      .how-it-works h2,
+      .download h2 {
+        font-size: 2rem;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Hello World</h1>
+  <!-- Header -->
+  <header>
+    <div class="header-content">
+      <span class="logo">
+        <img src="assets/logo.svg" alt="Bandcorder Logo" class="header-logo" />
+        <h2>BANDCORDER</h2>
+      </span>
+      <a href="https://github.com/steffsommer/bandcorder" class="github-icon" aria-label="GitHub Repository">
+        <svg width="40" height="40" viewBox="0 0 16 16" fill="currentColor">
+          <path
+            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+        <h1 class="hero-heading">Tap record.<br />Play music.<br />Repeat.</h1>
+      <p class="subtitle">
+        Multi-user audio recording for bands and musicians
+      </p>
+      <img src="assets/mockup.svg" alt="Bandcorder App Mockup" class="mockup" />
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2>Features</h2>
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">🎤</div>
+          <h3>High Quality Recordings</h3>
+          <p>Record using any high quality microphone connected to a PC</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">📱</div>
+          <h3>Smartphone-Controllable</h3>
+          <p>
+            Any band member can start/stop recordings using the Bandcorder app
+          </p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">👆</div>
+          <h3>One Tap Recordings</h3>
+          <p>Start, Stop or Scrap recordings with a single button tap</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">⏱️</div>
+          <h3>Built-in Metronome</h3>
+          <p>Also controllable via Smartphone</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon">☁️</div>
+          <h3>Ready for Cloud</h3>
+          <p>
+            Recordings are organized into a time-based folder structure, ready
+            to be synced e.g. via Google Drive
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Install</h3>
+            <p>Install Bandcorder desktop application and Mobile app</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Connect</h3>
+            <p>
+              Connect by entering the Desktop app IP (shown in Desktop UI)
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Have Fun</h3>
+            <p>
+              Create recordings and practice with the metronome—never miss a
+              moment of inspiration
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section class="download">
+    <div class="container">
+      <h2>Download</h2>
+      <a href="https://github.com/steffsommer/bandcorder/releases" class="download-btn">
+        Download from GitHub
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        Bandcorder is free and 
+        <a href="https://github.com/steffsommer/bandcorder">open source</a> •
+        Built by musicians for musicians
+      </p>
+      <p style="margin-top: 1rem">Contributions of any kind are welcome!</p>
+    </div>
+  </footer>
 </body>
-</html>
+
+</html/>
