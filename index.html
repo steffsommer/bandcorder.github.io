@@ -10,6 +10,7 @@
         --color-surface-2: white;
         --color-1: #a0ff92;
         --color-2: #f8cb46;
+        --color-2-accent: #349ef0;
         --color-3: #fe90e9;
         --color-font: black;
         --spacing: 0.8rem;
@@ -61,7 +62,7 @@
         top: 0;
         left: 0;
         right: 0;
-        background: var(--color-2);
+        background: var(--color-2-accent);
         border-bottom: var(--border);
         z-index: 1000;
       }
@@ -248,13 +249,13 @@
         font-weight: 600;
       }
 
-      /* How It Works Section */
-      .how-it-works {
+      /* How to Install section */
+      .how-to-install {
         background: var(--color-3);
         padding: var(--spacing-max) var(--spacing);
       }
 
-      .how-it-works h2 {
+      .how-to-install h2 {
         text-align: center;
         font-size: 2.4rem;
         margin-bottom: var(--spacing-big);
@@ -389,7 +390,7 @@
         }
 
         .features h2,
-        .how-it-works h2,
+        .how-to-install h2,
         .download h2 {
           font-size: 1.6rem;
         }
@@ -490,9 +491,9 @@
     </section>
 
     <!-- How It Works Section -->
-    <section class="how-it-works">
+    <section class="how-to-install">
       <div class="container">
-        <h2>How It Works</h2>
+        <h2>How to install</h2>
         <img
           src="assets/hardware_setup.svg"
           alt="Hardware setup"
@@ -524,8 +525,10 @@
             <div class="step-content">
               <h3>Connect the app</h3>
               <p>
-                Connect The Bandcorder mobile app by entering the Desktop app IP
-                (shown in the bottom right corner in the Desktop UI)
+                Connect The Bandcorder mobile app by entering the Desktop app
+                IP, which can be found in the bottom right corner in the Desktop
+                UI. From now on, the app will auto-connect when started while
+                connected to this Wifi.
               </p>
             </div>
           </div>
