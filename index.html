@@ -14,7 +14,7 @@
         --color-font: black;
         --spacing: 0.8rem;
         --spacing-big: 1.6rem;
-        --spacing-max: 5rem;
+        --spacing-max: 1.6rem;
         --border-radius: 8px;
         font-size: 16px;
         color: var(--color-font);
@@ -28,10 +28,6 @@
         user-select: none;
       }
 
-      section {
-        padding-block: var(--spacing-max);
-      }
-
       body {
         font-family:
           -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
@@ -41,17 +37,12 @@
         font-weight: 700;
       }
 
-      .no-margin {
-        margin: 0;
-      }
-
       .hardware-setup-img {
         display: block;
         margin-inline: auto;
         max-width: 320px;
         width: 100%;
         height: auto;
-        aspect-ratio: 320 / 337;
       }
 
       .hero-heading {
@@ -94,7 +85,6 @@
         display: flex;
         gap: 0.6rem;
         align-items: center;
-        height: 50px;
       }
 
       .github-icon {
@@ -146,16 +136,56 @@
         max-width: 800px;
         width: 100%;
         height: auto;
-        aspect-ratio: 800 / 483;
+        position: relative;
+      }
+
+      .hero-content {
+        position: relative;
+      }
+
+      .arrow-label {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.5rem;
+        font-weight: 900;
+        text-transform: uppercase;
+      }
+
+      .arrow-label svg {
+        width: 120px;
+        height: auto;
+      }
+
+      .arrow-1 {
+        top: 20%;
+        left: -210px;
+      }
+
+      .arrow-2 {
+        top: 50%;
+        right: -180px;
+      }
+
+      .arrow-3 {
+        bottom: 10%;
+        left: -180px;
+      }
+
+      @media (max-width: 1200px) {
+        .arrow-label {
+          display: none;
+        }
       }
 
       /* Features Section */
       .features {
         background: var(--color-surface-2);
-        padding-inline: var(--spacing);
+        padding: var(--spacing-max) var(--spacing);
       }
 
-      h2 {
+      .features h2 {
         text-align: center;
         font-size: 2.4rem;
         margin-bottom: var(--spacing-big);
@@ -221,6 +251,15 @@
       /* How It Works Section */
       .how-it-works {
         background: var(--color-3);
+        padding: var(--spacing-max) var(--spacing);
+      }
+
+      .how-it-works h2 {
+        text-align: center;
+        font-size: 2.4rem;
+        margin-bottom: var(--spacing-big);
+        text-transform: uppercase;
+        font-weight: 900;
       }
 
       .steps {
@@ -368,7 +407,7 @@
             alt="Bandcorder Logo"
             class="header-logo"
           />
-          <h2 class="no-margin">BANDCORDER</h2>
+          <h2>BANDCORDER</h2>
         </span>
         <a
           href="https://github.com/steffsommer/bandcorder"
@@ -391,11 +430,62 @@
         <p class="subtitle">
           Multi-user audio recording for bands and musicians
         </p>
-        <img
-          src="assets/mockup.svg"
-          alt="Bandcorder App Mockup"
-          class="mockup"
-        />
+        <div class="hero-content">
+          <img
+            src="assets/mockup.svg"
+            alt="Bandcorder App Mockup"
+            class="mockup"
+          />
+
+          <div class="arrow-label arrow-1">
+            <span>SIMPLE</span>
+            <svg
+              viewBox="0 0 120 80"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 20 Q30 5, 60 15 T110 40"
+                stroke="black"
+                stroke-width="4"
+                fill="none"
+              />
+            </svg>
+          </div>
+
+          <div class="arrow-label arrow-2">
+            <svg
+              viewBox="0 0 120 80"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              style="transform: scaleX(-1)"
+            >
+              <path
+                d="M5 40 Q30 25, 60 35 T110 50"
+                stroke="black"
+                stroke-width="4"
+                fill="none"
+              />
+            </svg>
+            <span>FREE</span>
+          </div>
+
+          <div class="arrow-label arrow-3">
+            <span>EFFECTIVE</span>
+            <svg
+              viewBox="0 0 120 80"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M5 40 Q30 50, 60 55 T110 35"
+                stroke="black"
+                stroke-width="4"
+                fill="none"
+              />
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
