@@ -14,8 +14,8 @@
       --color-3: #fe90e9;
       --color-font: black;
       --spacing: 1rem;
-      --spacing-big: 4rem;
-      --spacing-max: 8rem;
+      --spacing-big: 2rem;
+      --spacing-max: 2rem;
       --border-radius: 10px;
       font-size: 20px;
       color: var(--color-font);
@@ -36,6 +36,14 @@
       line-height: 1.6;
       background: var(--color-surface-2);
       font-weight: 700;
+    }
+
+    .hardware-setup-img {
+      display: block;
+      margin-inline: auto;
+      max-width: 400px;
+      width: 100%;
+      height: auto;
     }
 
     .hero-heading {
@@ -162,11 +170,6 @@
       box-shadow: 8px 8px 0 black;
     }
 
-    .feature-box:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 12px 12px 0 black;
-    }
-
     .feature-box:nth-child(1) {
       background: var(--color-1);
     }
@@ -236,11 +239,6 @@
       gap: var(--spacing-big);
       transition: all 0.1s ease;
       box-shadow: 10px 10px 0 black;
-    }
-
-    .step:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 14px 14px 0 black;
     }
 
     .step-number {
@@ -378,11 +376,58 @@
   <!-- Hero Section -->
   <section class="hero">
     <div class="container">
-        <h1 class="hero-heading">Tap record.<br />Play music.<br />Repeat.</h1>
+      <h1 class="hero-heading">Tap record.<br />Play music.<br />Repeat.</h1>
       <p class="subtitle">
         Multi-user audio recording for bands and musicians
       </p>
       <img src="assets/mockup.svg" alt="Bandcorder App Mockup" class="mockup" />
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works">
+    <div class="container">
+      <h2>How It Works</h2>
+      <img src="assets/hardware_setup.svg" alt="Hardware setup" class="hardware-setup-img" />
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Install</h3>
+            <p>Install Bandcorder desktop application (Windows). Install the mobile app (Android) on the phones of all
+              band members that want to control recordings.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Connect to Wifi</h3>
+            <p>
+              Connect the Android phones and the PC to the same Wifi network
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Connect the app</h3>
+            <p>
+              Connect The Bandcorder mobile app by entering the Desktop app IP (shown in the bottom right corner in the
+              Desktop UI)
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Have Fun</h3>
+            <p>
+              Create recordings and practice with the metronome—never miss a
+              moment of inspiration
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -392,69 +437,34 @@
       <h2>Features</h2>
       <div class="features-grid">
         <div class="feature-box">
-          <div class="feature-icon">🎤</div>
+          <div class="feature-icon">✌️</div>
           <h3>High Quality Recordings</h3>
           <p>Record using any high quality microphone connected to a PC</p>
         </div>
         <div class="feature-box">
-          <div class="feature-icon">📱</div>
+          <div class="feature-icon">✌️</div>
           <h3>Smartphone-Controllable</h3>
           <p>
             Any band member can start/stop recordings using the Bandcorder app
           </p>
         </div>
         <div class="feature-box">
-          <div class="feature-icon">👆</div>
+          <div class="feature-icon">✌️</div>
           <h3>One Tap Recordings</h3>
           <p>Start, Stop or Scrap recordings with a single button tap</p>
         </div>
         <div class="feature-box">
-          <div class="feature-icon">⏱️</div>
+          <div class="feature-icon">✌️</div>
           <h3>Built-in Metronome</h3>
           <p>Also controllable via Smartphone</p>
         </div>
         <div class="feature-box">
-          <div class="feature-icon">☁️</div>
+          <div class="feature-icon">✌️</div>
           <h3>Ready for Cloud</h3>
           <p>
             Recordings are organized into a time-based folder structure, ready
             to be synced e.g. via Google Drive
           </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- How It Works Section -->
-  <section class="how-it-works">
-    <div class="container">
-      <h2>How It Works</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <h3>Install</h3>
-            <p>Install Bandcorder desktop application and Mobile app</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <h3>Connect</h3>
-            <p>
-              Connect by entering the Desktop app IP (shown in Desktop UI)
-            </p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <h3>Have Fun</h3>
-            <p>
-              Create recordings and practice with the metronome—never miss a
-              moment of inspiration
-            </p>
-          </div>
         </div>
       </div>
     </div>
@@ -474,7 +484,7 @@
   <footer>
     <div class="container">
       <p>
-        Bandcorder is free and 
+        Bandcorder is free and
         <a href="https://github.com/steffsommer/bandcorder">open source</a> •
         Built by musicians for musicians
       </p>
@@ -483,4 +493,4 @@
   </footer>
 </body>
 
-</html/>
+</html />
