@@ -50,7 +50,7 @@
       .hardware-setup-img {
         display: block;
         margin-inline: auto;
-        max-width: 320px;
+        max-width: 400px;
         width: 100%;
         height: auto;
       }
@@ -323,17 +323,40 @@
       }
 
       /* How it works section */
+      .how-it-works {
+        background: var(--color-2);
+        padding-inline: var(--spacing);
+      }
 
-      .how-it-works .container {
+      .how-it-works-content {
         display: grid;
         grid-template-columns: 1fr;
+        gap: var(--spacing-big);
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      @media (min-width: 768px) {
+        .how-it-works-content {
+          grid-template-columns: max-content 1fr;
+          align-items: start;
+        }
+      }
+
+      .info-boxes {
+        display: flex;
+        flex-direction: column;
         gap: var(--spacing);
       }
 
-      @media (max-width: 1000px) {
-        .how-it-works .container {
-          grid-template-columns: max-content 1fr;
-        }
+      .info-box {
+        background: white;
+        border: var(--border);
+        border-radius: var(--border-radius);
+        padding: var(--spacing);
+        box-shadow: 6px 6px 0 black;
+        font-weight: 600;
+        font-size: 0.95rem;
       }
 
       /* Download Section */
@@ -510,15 +533,41 @@
     <section class="how-it-works">
       <div class="container">
         <h2>How it works</h2>
-        <img
-          src="assets/hardware_setup.svg"
-          alt="Hardware setup"
-          class="hardware-setup-img"
-        />
+        <div class="how-it-works-content">
+          <img
+            src="assets/hardware_setup.svg"
+            alt="Hardware setup"
+            class="hardware-setup-img"
+          />
+          <div class="info-boxes">
+            <div class="info-box">
+              You need a PC with a high quality microphone connected to it
+            </div>
+            <div class="info-box">
+              The desktop application runs on this PC and uses this microphone
+              to create recordings
+            </div>
+            <div class="info-box">
+              Each time play is pressed, a new recording file (WAV) gets created
+            </div>
+            <div class="info-box">
+              Starting and stopping recordings can be done from the desktop
+              application or the smartphones by any band member
+            </div>
+            <div class="info-box">
+              The desktop application and apps talk to each other, everyone is
+              up to date
+            </div>
+            <div class="info-box">
+              You can create a cloud sync, e.g. via Google Drive to immediately
+              share the recordings with your entire band within seconds
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- How It Works Section -->
+    <!-- How To Install Section -->
     <section class="how-to-install">
       <div class="container">
         <h2>How to install</h2>
