@@ -15,7 +15,7 @@
         --color-font: black;
         --spacing: 0.8rem;
         --spacing-big: 1.6rem;
-        --spacing-max: 1.6rem;
+        --spacing-max: 5rem;
         --border-radius: 8px;
         font-size: 16px;
         color: var(--color-font);
@@ -36,6 +36,15 @@
         line-height: 1.6;
         background: var(--color-surface-2);
         font-weight: 700;
+      }
+
+      section {
+        padding-block-start: var(--spacing-max);
+        padding-block-end: calc(1.4 * var(--spacing-max));
+      }
+
+      .no-margin {
+        margin: 0;
       }
 
       .hardware-setup-img {
@@ -69,6 +78,7 @@
 
       .header-content {
         max-width: 1200px;
+        height: 50px;
         margin: 0 auto;
         display: flex;
         justify-content: space-between;
@@ -183,10 +193,10 @@
       /* Features Section */
       .features {
         background: var(--color-surface-2);
-        padding: var(--spacing-max) var(--spacing);
+        padding-inline: var(--spacing);
       }
 
-      .features h2 {
+      h2 {
         text-align: center;
         font-size: 2.4rem;
         margin-bottom: var(--spacing-big);
@@ -252,15 +262,7 @@
       /* How to Install section */
       .how-to-install {
         background: var(--color-3);
-        padding: var(--spacing-max) var(--spacing);
-      }
-
-      .how-to-install h2 {
-        text-align: center;
-        font-size: 2.4rem;
-        margin-bottom: var(--spacing-big);
-        text-transform: uppercase;
-        font-weight: 900;
+        padding-inline: var(--spacing);
       }
 
       .steps {
@@ -318,6 +320,20 @@
 
       .step-content p {
         font-weight: 600;
+      }
+
+      /* How it works section */
+
+      .how-it-works .container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing);
+      }
+
+      @media (max-width: 1000px) {
+        .how-it-works .container {
+          grid-template-columns: max-content 1fr;
+        }
       }
 
       /* Download Section */
@@ -408,7 +424,7 @@
             alt="Bandcorder Logo"
             class="header-logo"
           />
-          <h2>BANDCORDER</h2>
+          <h2 class="no-margin">BANDCORDER</h2>
         </span>
         <a
           href="https://github.com/steffsommer/bandcorder"
@@ -491,14 +507,21 @@
     </section>
 
     <!-- How It Works Section -->
-    <section class="how-to-install">
+    <section class="how-it-works">
       <div class="container">
-        <h2>How to install</h2>
+        <h2>How it works</h2>
         <img
           src="assets/hardware_setup.svg"
           alt="Hardware setup"
           class="hardware-setup-img"
         />
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-to-install">
+      <div class="container">
+        <h2>How to install</h2>
         <div class="steps">
           <div class="step">
             <div class="step-number">1</div>
