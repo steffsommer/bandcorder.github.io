@@ -414,6 +414,36 @@
         text-transform: uppercase;
       }
 
+      .download-btn-container {
+        display: inline-block;
+        position: relative;
+      }
+
+      .download-arrow {
+        position: absolute;
+        scale: 0.5;
+      }
+
+      .download-arrow.a1 {
+        top: -60px;
+        left: -600px;
+      }
+
+      .download-arrow.a2 {
+        top: -10px;
+        left: -450px;
+      }
+
+      .download-arrow.a3 {
+        top: 60px;
+        right: -200px;
+      }
+
+      .download-arrow.a4 {
+        top: -230px;
+        left: 230px;
+      }
+
       .download-btn:hover {
         transform: translate(-4px, -4px);
         box-shadow: 10px 10px 0 black;
@@ -727,12 +757,18 @@
     <section class="download">
       <div class="container">
         <h2>Download</h2>
-        <a
-          href="https://github.com/steffsommer/bandcorder/releases"
-          class="download-btn"
-        >
-          Download from GitHub
-        </a>
+        <div class="download-btn-container">
+          <a
+            href="https://github.com/steffsommer/bandcorder/releases"
+            class="download-btn"
+          >
+            <span>Download from GitHub</span>
+          </a>
+          <img src="assets/curvy_arrow_1.svg" class="download-arrow a1" />
+          <img src="assets/curvy_arrow_2.svg" class="download-arrow a2" />
+          <img src="assets/curvy_arrow_3.svg" class="download-arrow a3" />
+          <img src="assets/curvy_arrow_4.svg" class="download-arrow a4" />
+        </div>
       </div>
     </section>
 
