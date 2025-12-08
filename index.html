@@ -114,6 +114,14 @@
         align-items: center;
       }
 
+      @media screen and (max-width: 768px) {
+        .logo h2 {
+          font-size: 1.5rem;
+          margin-top: -3px;
+          text-align: center;
+        }
+      }
+
       .github-icon {
         display: flex;
         color: var(--color-font);
@@ -479,7 +487,7 @@
 
       @media (max-width: 768px) {
         .hero h1 {
-          font-size: 2.2rem;
+          font-size: 2.8rem;
         }
 
         .hero .subtitle {
@@ -489,12 +497,6 @@
         .step {
           flex-direction: column;
           text-align: center;
-        }
-
-        .features h2,
-        .how-to-install h2,
-        .download h2 {
-          font-size: 1.6rem;
         }
       }
     </style>
