@@ -419,7 +419,14 @@
         position: relative;
       }
 
+      @media screen and (min-width: 1000px) {
+        .download-arrow {
+          display: unset !important;
+        }
+      }
+
       .download-arrow {
+        display: none;
         position: absolute;
         scale: 0.5;
       }
@@ -472,7 +479,7 @@
 
       @media (max-width: 768px) {
         .hero h1 {
-          font-size: 2rem;
+          font-size: 2.2rem;
         }
 
         .hero .subtitle {
