@@ -12,12 +12,14 @@
         --color-2: #f8cb46;
         --color-2-accent: #349ef0;
         --color-3: #fe90e9;
+        --color-3-accent: #7acdff;
         --color-font: black;
         --spacing: 0.8rem;
         --spacing-big: 1.6rem;
         --spacing-max: 5rem;
         --border-radius: 8px;
-        font-size: 16px;
+        --font-weight: 600;
+        font-size: 17px;
         color: var(--color-font);
         --border: 4px solid black;
       }
@@ -27,6 +29,7 @@
         padding: 0;
         box-sizing: border-box;
         user-select: none;
+        font-weight: var(--font-weight);
       }
 
       body {
@@ -37,7 +40,7 @@
         background: var(--color-surface-2);
         font-weight: 700;
       }
-
+    
       section {
         padding-block-start: var(--spacing-max);
         padding-block-end: calc(1.4 * var(--spacing-max));
@@ -311,6 +314,14 @@
         background: var(--color-surface-1);
       }
 
+      .step:nth-child(4) .step-number {
+        background: var(--color-3);
+      }
+
+      .step:nth-child(5) .step-number {
+        background: var(--color-3-accent);
+      }
+
       .step-content h3 {
         font-size: 1.4rem;
         margin-bottom: 0.4rem;
@@ -541,18 +552,18 @@
           />
           <div class="info-boxes">
             <div class="info-box">
-              You need a PC with a high quality microphone connected to it
+              Set up a PC with a high quality microphone connected to it
             </div>
             <div class="info-box">
-              The desktop application runs on this PC and uses this microphone
-              to create recordings
+              The Bandcorder desktop application runs on this PC and uses this
+              microphone to create recordings
             </div>
             <div class="info-box">
               Each time play is pressed, a new recording file (WAV) gets created
             </div>
             <div class="info-box">
               Starting and stopping recordings can be done from the desktop
-              application or the smartphones by any band member
+              application or by Android phones with the Bandcorder Mobile App
             </div>
             <div class="info-box">
               The desktop application and apps talk to each other, everyone is
@@ -575,12 +586,34 @@
           <div class="step">
             <div class="step-number">1</div>
             <div class="step-content">
-              <h3>Install</h3>
-              <p>
-                Install Bandcorder desktop application (Windows). Install the
-                mobile app (Android) on the phones of all band members that want
-                to control recordings.
-              </p>
+              <h3>Download</h3>
+              <ul>
+                <li>
+                  Go to the
+                  <a
+                    href="https://github.com/steffsommer/bandcorder/releases"
+                    target="_blank"
+                    >Releases Page</a
+                  >
+                </li>
+                <li>
+                  Download the Bandcorder desktop application for Windows
+                  (Bandcorder.exe) on your PC. Run it and give it network access
+                  when prompted
+                </li>
+                <li>
+                  <a
+                    href="https://www.google.com/search?q=android+allow+installation+of+unknown+apk&sca_esv=f3c15013da1a5a7a&sxsrf=AE3TifNPQWVw7QyXqDKoWyW4eDfIgKXgcQ%3A1765222644638&ei=9Cg3aYLfJrGFxc8P3-f3sAQ&ved=0ahUKEwiCqbvl3q6RAxWxQvEDHd_zHUYQ4dUDCBE&uact=5&oq=android+allow+installation+of+unknown+apk&gs_lp=Egxnd3Mtd2l6LXNlcnAiKWFuZHJvaWQgYWxsb3cgaW5zdGFsbGF0aW9uIG9mIHVua25vd24gYXBrMggQIRigARjDBEiGHlDRBli2GnABeACQAQCYAawBoAGBEqoBBDAuMTe4AQPIAQD4AQGYAgSgAp4DwgIKEAAYsAMY1gQYR8ICCBAAGAcYCBgewgIGEAAYDRgewgIIEAAYCBgNGB7CAgUQABjvBZgDAIgGAZAGCJIHAzEuM6AHhGeyBwMwLjO4B5kDwgcFMC4yLjLIBw2ACAA&sclient=gws-wiz-serp"
+                    target="_blank"
+                    >Allow installation of Android apps from unknown sources.</a
+                  >
+                </li>
+                <li>
+                  Install the mobile app (Android) on the phones of all band
+                  members that want to control recordings. Give the app the
+                  location permission when prompted
+                </li>
+              </ul>
             </div>
           </div>
           <div class="step">
@@ -598,14 +631,27 @@
               <h3>Connect the app</h3>
               <p>
                 Connect The Bandcorder mobile app by entering the Desktop app
-                IP, which can be found in the bottom right corner in the Desktop
-                UI. From now on, the app will auto-connect when started while
-                connected to this Wifi.
+                IP. The IP can be found in the bottom right corner in the
+                Desktop UI. From now on, the app will auto-connect when started
+                while connected to this Wifi network.
               </p>
             </div>
           </div>
           <div class="step">
             <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Set recordings directory</h3>
+              <p>
+                Click the settings icon in the top right of the bandcorder desktop application. Set
+                the recordings directory to the target directory into which recordings should get saved.
+                This may be a folder that is syned through <a href="https://ipv4.google.com/intl/en_zm/drive/download/">Google Drive</a>
+                or <a href="https://www.dropbox.com/de/install">Dropbox</a>.
+              </p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">😉</div>
             <div class="step-content">
               <h3>Have Fun</h3>
               <p>
