@@ -40,7 +40,7 @@
         background: var(--color-surface-2);
         font-weight: 700;
       }
-    
+
       section {
         padding-block-start: var(--spacing-max);
         padding-block-end: calc(1.4 * var(--spacing-max));
@@ -213,14 +213,16 @@
       }
 
       .features-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: var(--spacing-big);
         max-width: 1200px;
         margin: 0 auto;
       }
 
       .feature-box {
+        flex: 1 1 150px;
         background: white;
         border: var(--border);
         border-radius: var(--border-radius);
@@ -648,9 +650,13 @@
             <div class="step-content">
               <h3>Set recordings directory</h3>
               <p>
-                Click the settings icon in the top right of the bandcorder desktop application. Set
-                the recordings directory to the target directory into which recordings should get saved.
-                This may be a folder that is syned through <a href="https://ipv4.google.com/intl/en_zm/drive/download/">Google Drive</a>
+                Click the settings icon in the top right of the bandcorder
+                desktop application. Set the recordings directory to the target
+                directory into which recordings should get saved. This may be a
+                folder that is syned through
+                <a href="https://ipv4.google.com/intl/en_zm/drive/download/"
+                  >Google Drive</a
+                >
                 or <a href="https://www.dropbox.com/de/install">Dropbox</a>.
               </p>
             </div>
